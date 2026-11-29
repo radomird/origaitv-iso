@@ -75,7 +75,23 @@ else
   # which can be before OCR reads it: then the step after it is on the TV,
   # your box, where the TV is (ADR-055) on a release before it, or the AI
   # step on one before that.
-  check "getting ready is on the TV, or the step it moved on to (OCR)" ocr_finds success-S5.6-getting-ready "getting ready|your setup|your box|another location|where is this tv|pick your ai|which ai do you use" 30
+  #
+  # Unless edge got a newer build while this run went on. Then getting ready
+  # installs it, and the screen can't be counted on for those 30 s: the
+  # headline types itself in, the words under it say "updating your tv", and
+  # the TV's own screens go dark as they restart on the new package. So a
+  # read that finds nothing is taken up again only when the TV itself says
+  # it's installing an update or has one in: once that's done and setup has
+  # moved on, the step after it has to be there to read. With no update, the
+  # first 30 s are all there is, as before.
+  READY_TEXT="getting ready|updating your tv|your setup|your box|another location|where is this tv|pick your ai|which ai do you use"
+  ready_or_next_on_tv() {
+    ocr_finds success-S5.6-getting-ready "$READY_TEXT" 30 && return 0
+    until_setup '.setup.ready.update | IN("installing", "done")' 10 || return 1
+    until_setup '.setup.ready.update == "done" and .setup.step != "ready" and .setup.step != "welcome"' 400 || return 1
+    ocr_finds success-S5.6-getting-ready "$READY_TEXT" 60
+  }
+  check "getting ready is on the TV, or the step it moved on to (OCR)" ready_or_next_on_tv
 fi
 # Said here, so a failed run's log has what the TV showed in its place.
 grep -Eqi "getting ready" "$RUN_DIR/success-S5.6-getting-ready.txt" 2>/dev/null ||
