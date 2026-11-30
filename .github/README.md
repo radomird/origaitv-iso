@@ -22,19 +22,19 @@ It's for x86_64 PCs, and installing erases the disk you pick. [origaitv-os's REA
 
 ## Getting the ISO
 
-[origai.tv/download](https://origai.tv/download) gets you the newest release's ISO. Until 1.0 is out, that's a release candidate. origai.tv also shows its version and its size. Each release's page here has the same download link, and the ISO's SHA-256 in its notes. The file is named after its version, like `origaitv-1.0.0-rc4-x86_64.iso`.
+[origai.tv/download](https://origai.tv/download) gets you the newest release's ISO. Until 1.0 is out, that's a release candidate. origai.tv also shows its version and its size. Each release's page here has the same download link, and the ISO's SHA-256 in its notes. The file is named after its version, like `origaitv-1.0.0-rc7-x86_64.iso`.
 
 ### Verify the download
 
 Verify the ISO before you write it to the stick. A corrupted download fails partway through the install.
 
-Every ISO has a `.sha256` file and a `.sha256.sig` file next to it, at the same address. Put both in the folder with the ISO, and run these commands with your ISO's file name in place of `origaitv-1.0.0-rc4-x86_64.iso`:
+Every ISO has a `.sha256` file and a `.sha256.sig` file next to it, at the same address. Put both in the folder with the ISO, and run these commands with your ISO's file name in place of `origaitv-1.0.0-rc7-x86_64.iso`:
 
 ```bash
 curl -LO https://raw.githubusercontent.com/radomird/origaitv-pkgs/main/origaitv-keyring/origaitv.gpg
 gpg --import origaitv.gpg
-gpg --verify origaitv-1.0.0-rc4-x86_64.iso.sha256.sig origaitv-1.0.0-rc4-x86_64.iso.sha256
-sha256sum -c origaitv-1.0.0-rc4-x86_64.iso.sha256
+gpg --verify origaitv-1.0.0-rc7-x86_64.iso.sha256.sig origaitv-1.0.0-rc7-x86_64.iso.sha256
+sha256sum -c origaitv-1.0.0-rc7-x86_64.iso.sha256
 ```
 
 The first two commands fetch the OrigaiTV signing key. You only need them once.
